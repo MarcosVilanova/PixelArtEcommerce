@@ -1,0 +1,65 @@
+﻿@page "/register"
+
+@using PixelArt.Core.DTO.Auth
+@using PixelArt.UI.Services.Auth
+
+@inject AuthService AuthService
+@inject NavigationManager Navigation
+
+<EditForm Model="@register" OnValidSubmit="Cadastrar" class="mx-auto mt-5" style="max-width: 400px;">
+
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    @if (!string.IsNullOrWhiteSpace(Mensagem))
+    {
+        <div class="alert alert-info mt-3">
+            @Mensagem
+        </div>
+    }
+
+    <h3 class="text-center text-white mb-4">Criar Conta</h3>
+
+    <div class="form-floating mb-3">
+        <InputText type="text" class="form-control" id="nome" placeholder="" @bind-Value="register.Name" />
+        <label for="floatingPassword">nome</label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <InputText type="email" class="form-control" id="email" placeholder="" @bind-Value="register.Email" />
+        <label for="email">Email</label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <InputText type="password" class="form-control" id="senha" placeholder="" @bind-Value="register.Password" />
+        <label for="senha">Senha</label>
+    </div>
+
+    <div class="text-center">
+        <button class="btn btn-success" type="submit">
+            Cadastrar
+        </button>
+    </div>
+</EditForm>
+
+
+@code {
+
+    private RegisterDto register = new();
+
+    private string? Mensagem;
+
+    private async Task Cadastrar()
+    {
+        var sucesso = await AuthService.RegisterAsync(register);
+
+        if (!sucesso)
+        {
+            Mensagem = "Erro ao cadastrar usuário.";
+            return;
+        }
+
+        Navigation.NavigateTo("/login");
+    }
+
+}

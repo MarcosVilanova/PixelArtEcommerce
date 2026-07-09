@@ -1,0 +1,96 @@
+﻿@using Blazored.LocalStorage
+@using Microsoft.AspNetCore.Components.Authorization
+@using PixelArt.UI.Services.Auth
+@inject AuthenticationStateProvider AuthStateProvider
+@inject NavigationManager NavigationManager
+@inject ILocalStorageService localStorage
+@inject AuthService AuthService
+
+@implements IDisposable
+
+<div class="w-100 bg-dark">
+    <nav class="navbar navbar-expand w-100">
+        <div class="container-fluid">
+
+            <a class="navbar-brand text-white ms-5" href="/">
+                Pixel Art
+            </a>
+
+            <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search" />
+                <button class="btn btn-outline-success">Search</button>
+            </form>
+
+            <div class="me-5 d-flex align-items-center">
+
+                @if (isLoggedIn)
+                {
+                    <span class="text-white me-3">
+                        Olá, @userName
+                    </span>
+
+                    <a class="text-white text-decoration-none me-3" href="/buy">
+                        <i class="bi bi-cart fs-4"></i>
+                    </a>
+
+                    <button class="btn btn-link text-white p-0" @onclick="Logout">
+                        <i class="bi bi-box-arrow-right fs-4"></i>
+                    </button>
+                }
+                else
+                {
+                    <a class="text-white text-decoration-none me-4" href="/login">
+                        Login
+                    </a>
+                }
+
+            </div>
+        </div>
+    </nav>
+</div>
+
+@code {
+    private bool isLoggedIn;
+    private string? userName;
+    private AuthenticationStateChangedHandler? _authStateHandler;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await UpdateAuthenticationState();
+
+        _authStateHandler = async authState =>
+        {
+            await UpdateAuthenticationState();
+            await InvokeAsync(StateHasChanged);
+        };
+
+        AuthStateProvider.AuthenticationStateChanged += _authStateHandler;
+    }
+
+    private async Task UpdateAuthenticationState()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+
+        isLoggedIn = user.Identity?.IsAuthenticated == true;
+
+        if (isLoggedIn)
+            userName = user.Identity?.Name;
+        else
+            userName = null;
+    }
+
+    private async Task Logout()
+    {
+        await AuthService.LogoutAsync();
+        NavigationManager.NavigateTo("/", forceLoad: true);
+    }
+
+    public void Dispose()
+    {
+        if (_authStateHandler is not null)
+        {
+            AuthStateProvider.AuthenticationStateChanged -= _authStateHandler;
+        }
+    }
+}

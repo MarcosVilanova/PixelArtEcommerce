@@ -1,5 +1,15 @@
 <Solution>
-  <Folder Name="/Core/" />
+  <Folder Name="/Core/">
+    <Project Path="PixelArt.Core/PixelArt.Core.csproj" Id="361daf9f-0724-4817-8902-4f37ed2ea227" />
+  </Folder>
   <Folder Name="/Service/" />
-  <Folder Name="/Web/" />
+  <Folder Name="/Service/Auth/">
+    <Project Path="PixelArt.Auth.API/PixelArt.Auth.API.csproj" Id="ef6c1b5b-30be-4c4c-914a-c5e287bf112c" />
+    <Project Path="PixelArt.Auth.Application/PixelArt.Auth.Application.csproj" Id="788a26aa-ecc3-4db3-aaf9-434b0e516515" />
+    <Project Path="PixelArt.Auth.Data/PixelArt.Auth.Infra.csproj" Id="8bbbb4ef-a4ec-4a32-8705-c4fadf096e2b" />
+    <Project Path="PixelArt.Auth.Domain/PixelArt.Auth.Domain.csproj" Id="b7fd6817-5acf-4cd0-8fa4-6bf6d4932ec8" />
+  </Folder>
+  <Folder Name="/Web/">
+    <Project Path="PixelArt.UI/PixelArt.UI.csproj" Id="76ebce3e-302c-4d13-bb47-ab4534329d7b" />
+  </Folder>
 </Solution>
